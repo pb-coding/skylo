@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Plus, Robot, SignOut, UsersThree } from "@phosphor-icons/react";
+import CardFanAnimation from "./CardFanAnimation";
 import Button from "../global/Button";
 import { ConnectedIndicator, DisconnectedIndicator } from "./Indicators";
 import { errorMessage, responseMessage, sessionCommand } from "../sessionCommands";
@@ -64,7 +65,10 @@ export function SessionManager({ isConnected, sessionId, state, onJoined, onLeft
   return (
     <main className={`lobby${sessionId ? " lobby-room" : ""}`}>
       <div className="lobby-intro">
-        <div className="wordmark">SKYLO<span className="brand-dot" /></div>
+        <div className={sessionId ? undefined : "lobby-opening"}>
+          <div className="wordmark">SKYLO<span className="brand-dot" /></div>
+          {!sessionId && <CardFanAnimation />}
+        </div>
         <p className="eyebrow">Ein Tisch. Freunde und Bots. Wenige Punkte.</p>
         <h1>Ein guter Abend<br />beginnt mit einer Runde.</h1>
         <p className="lobby-description">Ziehe, tausche und decke deine Karten auf. Wer am Ende die wenigsten Punkte hat, gewinnt. Spiele mit Freunden und Bots oder schau einer Partie zu.</p>
